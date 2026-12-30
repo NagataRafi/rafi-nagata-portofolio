@@ -1,6 +1,6 @@
 # Tahap 2: Desain Visual (UI System), Copywriting Final, & Arsitektur Teknis
 
-**Status:** Draft Tahap 2 (Menunggu Persetujuan sebelum Implementasi Kode Tahap 3)  
+**Status:** Disetujui — Final Tahap 2 (Revisi Terintegrasi)  
 **Basis:** [docs/01-ux.md](./01-ux.md) (Final Tahap 1)  
 **Arah Visual:** Dominan terang (*light mode*, bersih & ramah UMKM) dengan aksen teknis modern (tipografi presisi, grid halus, dan elemen monospace ala *engineering*).
 
@@ -20,15 +20,27 @@ Seluruh pasangan teks dan latar dirancang memenuhi standar kontras aksesibilitas
 | `--border-default` | `#E2E8F0` | Garis tepi kartu, pembatas section, dan input form |
 | `--border-strong` | `#CBD5E1` | Garis tepi hover dan garis putus-putus (*dashed*) placeholder |
 | `--text-primary` | `#0F172A` | Judul utama, harga, dan teks penting |
-| `--text-secondary` | `#475569` | Paragraf penjelas, daftar fitur, dan subheadline |
-| `--text-muted` | `#64748B` | Catatan kaki, label kecil, dan teks bantuan input |
-| `--accent-primary` | `#2563EB` | Aksen teknis utama: tombol primer, strip **"Disarankan"**, *progress bar* form, border opsi terpilih |
-| `--accent-primary-hover` | `#1D4ED8` | State hover/active tombol primer |
+| `--text-secondary` | `#475569` | Paragraf penjelas, daftar fitur, subheadline, dan **teks kecil di latar `#F1F5F9`** (kontras 6.7:1 di `#F1F5F9`, 7.6:1 di `#FFFFFF`) |
+| `--text-muted` | `#475569` *(di `#F1F5F9`)* / `#64748B` *(hanya teks ≥18px atau di `#FFFFFF`)* | Catatan kaki & teks bantuan (gunakan `#475569` di latar `#F1F5F9` agar lulus WCAG AA ≥4.5:1) |
+| `--accent-primary` | `#2563EB` | Aksen teknis utama: tombol primer, strip **"Disarankan"**, *progress bar* form, border opsi terpilih (teks putih: 5.17:1) |
+| `--accent-primary-hover` | `#1D4ED8` | State hover/active tombol primer (teks putih: 6.7:1) |
 | `--accent-soft` | `#EFF6FF` | Latar tint lembut untuk badge teknis & opsi form yang sedang dipilih |
-| `--accent-tech` | `#0D9488` | Aksen sekunder teknis (status/tag "Proyek Nyata" & indikator online) |
-| `--wa-green` | `#16A34A` | Khusus tombol konversi akhir **"Kirim ke WhatsApp"** agar langsung dikenali pengunjung |
-| `--wa-green-hover` | `#15803D` | State hover tombol WhatsApp |
-| `--error` | `#DC2626` | Border dan pesan validasi form jika input wajib belum diisi |
+| `--accent-tech` | `#0F766E` | Teks aksen teknis (status/tag "Proyek Nyata" & aksen teal; kontras 5.5:1 di `#FFFFFF`, 5.3:1 di `#F8FAFC`) |
+| `--wa-green` | `#15803D` | Khusus tombol konversi akhir **"Kirim ke WhatsApp"** (teks putih: 5.13:1, lulus WCAG AA) |
+| `--wa-green-hover` | `#166534` | State hover tombol WhatsApp (teks putih: 7.13:1) |
+| `--error` | `#DC2626` | Border dan pesan validasi form jika input wajib belum diisi (kontras 4.83:1 di `#FFFFFF`) |
+
+**Verifikasi Kontras Pasangan Warna Utama (WCAG AA ≥ 4.5:1):**
+- `#0F172A` di `#F8FAFC` = **17.1:1** (AAA)
+- `#0F172A` di `#FFFFFF` = **17.8:1** (AAA)
+- `#475569` di `#FFFFFF` = **7.58:1** (AAA)
+- `#475569` di `#F1F5F9` = **6.70:1** (AA+)
+- `#FFFFFF` di `#2563EB` = **5.17:1** (AA)
+- `#FFFFFF` di `#15803D` = **5.13:1** (AA)
+- `#FFFFFF` di `#166534` = **7.13:1** (AAA)
+- `#0F766E` di `#FFFFFF` = **5.47:1** (AA)
+- `#0F766E` di `#F0FDFA` = **5.28:1** (AA)
+- `#DC2626` di `#FFFFFF` = **4.83:1** (AA)
 
 **Sentuhan Teknis Modern (Ringan di HP):**
 - Latar belakang Hero dan Section Form menggunakan pola titik halus (*dot grid* berbasis CSS radial-gradient, jarak 24px, warna `#CBD5E1` opacity 35%) — nol beban gambar/SVG besar, tetapi langsung memberi kesan rapi ala *engineering*.
@@ -122,9 +134,9 @@ Sesuai keputusan Tahap 1, foto diri Rafi dan screenshot proyek IoT memakai place
 - **Subjudul:** `Transparan sejak awal: di bawah ini adalah proyek teknis yang pernah saya kerjakan dan contoh demo tampilan website untuk usaha.`
 - **Tab Filter:** `Semua` | `Proyek Nyata` | `Contoh Demo`
 - **Kartu 1 (`PROYEK NYATA`):**
-  - Visual: `[PLACEHOLDER: Screenshot Proyek IoT & Dashboard Monitoring]`
-  - Judul: `Dashboard Monitoring & Sistem IoT`
-  - Deskripsi: `Pengembangan antarmuka pemantauan data sensor secara real-time sebagai bagian dari proyek Teknik Telekomunikasi. Fokus pada kejelasan data, kecepatan muat, dan kestabilan tampilan.`
+  - Visual: `[PLACEHOLDER: Screenshot Proyek Monitoring Listrik Tiga Fasa]`
+  - Judul: `Monitoring Listrik Tiga Fasa Gardu Distribusi 20 kV`
+  - Deskripsi: `Proyek Tugas Akhir: node ESP32 + sensor PZEM-004T, LoRaWAN, gateway Raspberry Pi, dashboard Grafana.`
 - **Kartu 2 (`CONTOH DEMO`):**
   - Visual: Preview interaktif mini / tampilan demo
   - Judul: `Demo Landing Page — Jasa Servis & Perawatan Lokal`
@@ -190,26 +202,33 @@ Sesuai keputusan Tahap 1, foto diri Rafi dan screenshot proyek IoT memakai place
 - **Paragraf:** `Saya mahasiswa Teknik Telekomunikasi di Malang dengan pengalaman membangun proyek IoT dan dashboard monitoring. Latar belakang teknis ini membuat saya terbiasa membangun sistem yang rapi, cepat, dan stabil — bukan sekadar tampilan yang berat saat dibuka di HP.`
 - **Paragraf 2:** `Melalui layanan ini, saya membantu pemilik UMKM, penyedia jasa, dan kreator memiliki website yang jujur, mudah dipahami pengunjung, dan siap dipakai untuk menerima pesanan lewat WhatsApp.`
 
-### 3.8 Section FAQ (6 Item Accordion)
+### 3.8 Section FAQ (8 Item Accordion)
 1. **Bagaimana sistem pembayarannya?**  
    `Untuk semua paket, pembayaran dilakukan dengan DP 50% di awal sebelum pengerjaan dimulai, dan pelunasan 50% setelah Anda menyetujui hasil preview serta sebelum website dipublikasikan.`
-2. **Tahun depan ada biaya apa saja?**  
+2. **Bagaimana jika saya membatalkan pesanan?**  
+   `DP dikembalikan penuh jika pembatalan dilakukan sebelum pengerjaan dimulai. Setelah pengerjaan dimulai, DP tidak dapat dikembalikan.`
+3. **Atas nama siapa domain didaftarkan?**  
+   `Domain didaftarkan atas nama dan email Anda (klien), sehingga kepemilikan penuh domain berada di tangan Anda.`
+4. **Tahun depan ada biaya apa saja?**  
    `Khusus paket Siap Online dan Max, domain .com gratis di tahun pertama. Mulai tahun ke-2, Anda hanya perlu memperpanjang domain sekitar Rp200.000–Rp250.000 per tahun. Hosting statis di Cloudflare Pages tetap gratis tanpa biaya bulanan.`
-3. **Saya belum punya logo, foto bagus, atau teks rapi. Apakah tetap bisa pesan?**  
+5. **Saya belum punya logo, foto bagus, atau teks rapi. Apakah tetap bisa pesan?**  
    `Bisa. Cukup ceritakan usaha dan layanan Anda lewat WhatsApp. Saya bantu susun struktur teks yang mudah dibaca, dan kita bisa pakai foto produk/usaha yang ada dulu (atau placeholder sementara hingga foto siap).`
-4. **Apa saja yang termasuk dan tidak termasuk dalam maintenance paket Max?**  
+6. **Apa saja yang termasuk dan tidak termasuk dalam maintenance paket Max?**  
    `Maintenance berlaku 3 bulan sejak website online, mencakup maksimal 2x update konten ringan per bulan (ganti teks, foto, harga, banner, atau nomor WA) serta pengecekan uptime/SSL. Tidak termasuk penambahan halaman baru, rombak layout total, atau fitur backend/login baru.`
-5. **Berapa lama proses pengerjaannya?**  
+7. **Berapa lama proses pengerjaannya?**  
    `Basic: 2–3 hari kerja, Siap Online: 4–5 hari kerja, Max: 6–8 hari kerja. Waktu dihitung sejak DP diterima dan materi utama lengkap.`
-6. **Kalau ambil paket Basic, bagaimana cara menayangkannya?**  
+8. **Kalau ambil paket Basic, bagaimana cara menayangkannya?**  
    `Anda akan menerima file website siap pakai beserta panduan singkat pemasangan, atau bisa saya bantu tayangkan sementara di subdomain gratis sampai Anda siap membeli domain sendiri.`
 
-### 3.9 Kebijakan Privasi (Modal / Halaman Ringkas)
-- **Judul:** `Kebijakan Privasi`
-- **Isi Ringkas & Patuh UU PDP:**
+### 3.9 Kebijakan Privasi & Banner Persetujuan Pixel (Opt-In Ketat)
+- **Banner Persetujuan Cookie/Pixel:**
+  - Teks: `Kami menggunakan Meta Pixel & TikTok Pixel untuk mengukur efektivitas iklan. Pixel hanya dimuat jika Anda menekan Terima.`
+  - Dua tombol dengan tingkat kejelasan setara: **`Terima`** dan **`Tolak`** + tautan `Kebijakan Privasi`.
+  - Jika pengunjung memilih **`Tolak`** atau belum memilih, skrip Pixel **tidak dimuat sama sekali**.
+- **Modal Kebijakan Privasi:**
   1. **Pengelola:** Website ini dikelola oleh Rafi Nagata (Malang, Jawa Timur) dengan kontak WhatsApp `0838-3516-4798`.
   2. **Data Formulir Konsultasi:** Informasi yang Anda isi pada formulir (nama, nama usaha, dan pilihan kebutuhan) **tidak disimpan di server kami**. Data tersebut hanya diproses di browser Anda untuk menyusun pesan otomatis menuju aplikasi WhatsApp.
-  3. **Cookie & Pixel Iklan:** Website ini menggunakan Meta Pixel dan TikTok Pixel untuk mengukur efektivitas iklan (seperti kunjungan halaman, klik paket, dan klik tombol WhatsApp). Data analitik diproses sesuai kebijakan privasi masing-masing platform.
+  3. **Cookie & Pixel Iklan:** Meta Pixel dan TikTok Pixel hanya diaktifkan setelah Anda memberikan persetujuan melalui tombol **Terima** pada banner persetujuan. Anda dapat menolak tanpa memengaruhi fungsi website.
   4. **Hak Pengunjung:** Anda dapat menghubungi kami melalui WhatsApp kapan saja untuk menanyakan atau meminta penghapusan riwayat percakapan terkait layanan kami.
 
 ---
