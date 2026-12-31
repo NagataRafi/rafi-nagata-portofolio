@@ -22,10 +22,10 @@ const STEPS = [
       {
         key: 'B',
         id: 'siapOnline',
-        value: 'Siap Online — Rp600.000 (Domain .com & Hosting 1 thn)',
+        value: 'Siap Online — Rp600.000 (Domain .my.id & Hosting 1 thn)',
         recommended: true,
       },
-      { key: 'C', id: 'max', value: 'Max — Rp1.000.000 (Domain .com, Hosting, Maint. 3 bln)' },
+      { key: 'C', id: 'max', value: 'Max — Rp1.000.000 (Domain .my.id, Hosting, Maint. 3 bln)' },
       { key: 'D', id: 'consult', value: 'Belum yakin, ingin diskusi dulu' },
     ],
   },

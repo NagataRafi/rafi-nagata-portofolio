@@ -3,4 +3,4 @@ Allow: /
 Disallow: /demo-jasa.html
 Disallow: /demo-kuliner.html
 
-Sitemap: https://byngt.my.id/sitemap.xml
+Sitemap: https://web.byngt.my.id/sitemap.xml
