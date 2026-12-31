@@ -39,6 +39,11 @@
     overflow-x: hidden;
   }
 
+  [hidden],
+  .hidden {
+    display: none !important;
+  }
+
   :focus-visible {
     outline: 2px solid #2563EB;
     outline-offset: 2px;
@@ -105,9 +110,129 @@
   transform: rotate(180deg);
 }
 
-/* Kartu paket disarankan elevasi lembut */
+/* Kartu paket disarankan elevasi lembut + cahaya lembut saat promo aktif (GPU opacity only) */
 .card-recommended {
+  position: relative;
   box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.18);
+}
+
+.card-recommended.promo-glow-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.25),
+              0 0 32px rgba(37, 99, 235, 0.26);
+  opacity: 0.4;
+  pointer-events: none;
+  animation: promoCardGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes promoCardGlow {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* Label "PROMO TAHUN BARU" bergoyang halus */
+.promo-wiggle {
+  display: inline-flex;
+  transform-origin: center center;
+  animation: promoBadgeWiggle 3.6s ease-in-out infinite;
+}
+
+@keyframes promoBadgeWiggle {
+  0%, 24%, 100% {
+    transform: rotate(0deg);
+  }
+  5% {
+    transform: rotate(-1.8deg);
+  }
+  10% {
+    transform: rotate(1.8deg);
+  }
+  15% {
+    transform: rotate(-1deg);
+  }
+  20% {
+    transform: rotate(0.6deg);
+  }
+}
+
+/* Garis coret harga normal yang tergambar halus saat kartu terlihat */
+.strike-draw {
+  position: relative;
+  display: inline-block;
+}
+
+.strike-draw::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 52%;
+  height: 2.5px;
+  border-radius: 999px;
+  background-color: #DC2626;
+  transform: scaleX(0) rotate(-4deg);
+  transform-origin: left center;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+
+.reveal.is-visible .strike-draw::after {
+  transform: scaleX(1) rotate(-4deg);
+}
+
+/* Harga promo berdenyut halus */
+.promo-price-pulse {
+  display: inline-block;
+  transform-origin: left center;
+  animation: promoPricePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes promoPricePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+/* Tombol WhatsApp berkilau lembut (GPU transform only) */
+.btn-wa-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-wa-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 52%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  animation: waButtonShimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes waButtonShimmer {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  38%, 100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
 }
 
 /* Dukungan penuh prefers-reduced-motion */
@@ -124,15 +249,26 @@
     will-change: auto !important;
   }
 
-  .form-step-enter {
+  .form-step-enter,
+  .promo-wiggle,
+  .promo-price-pulse,
+  .card-recommended.promo-glow-active::before,
+  .btn-wa-shimmer::after {
     animation: none !important;
   }
 
+  .btn-wa-shimmer::after {
+    display: none !important;
+  }
+
+  .strike-draw::after,
+  .reveal.is-visible .strike-draw::after {
+    transform: scaleX(1) rotate(-4deg) !important;
+    transition: none !important;
+  }
+
   .faq-content,
-  .faq-chevron,
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .faq-chevron {
     transition-duration: 0.01ms !important;
   }
 }

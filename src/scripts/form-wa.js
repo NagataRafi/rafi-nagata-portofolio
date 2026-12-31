@@ -1,57 +1,64 @@
-import { SITE_CONFIG } from '../config/site.js';
+import { SITE_CONFIG, getPackageState } from '../config/site.js';
 import { getUtmRefCode, trackEvent } from './tracking.js';
 
-const STEPS = [
-  {
-    id: 'websiteType',
-    question: 'Website seperti apa yang ingin Anda buat?',
-    helper: 'Pilih yang paling dekat dengan tujuan usaha Anda saat ini.',
-    options: [
-      { key: 'A', value: 'Landing page promosi / iklan (fokus konversi WA)' },
-      { key: 'B', value: 'Company profile usaha / jasa' },
-      { key: 'C', value: 'Katalog produk / daftar menu' },
-      { key: 'D', value: 'Portofolio pribadi / link bio profesional' },
-    ],
-  },
-  {
-    id: 'packageKey',
-    question: 'Paket mana yang paling sesuai saat ini?',
-    helper: 'Semua paket sekali bayar pembuatan, dengan DP 50% di awal.',
-    options: [
-      { key: 'A', id: 'basic', value: 'Basic — Rp250.000 (tanpa domain & hosting)' },
-      {
-        key: 'B',
-        id: 'siapOnline',
-        value: 'Siap Online — Rp600.000 (Domain .my.id & Hosting 1 thn)',
-        recommended: true,
-      },
-      { key: 'C', id: 'max', value: 'Max — Rp1.000.000 (Domain .my.id, Hosting, Maint. 3 bln)' },
-      { key: 'D', id: 'consult', value: 'Belum yakin, ingin diskusi dulu' },
-    ],
-  },
-  {
-    id: 'materials',
-    question: 'Bagaimana kondisi materi website Anda (logo, foto, teks)?',
-    helper: 'Belum lengkap tetap bisa mulai, nanti saya bantu arahkan.',
-    options: [
-      { key: 'A', value: 'Sudah lengkap semua, tinggal kirim' },
-      { key: 'B', value: 'Baru ada sebagian (misal foto saja / teks seadanya)' },
-      { key: 'C', value: 'Belum ada sama sekali, butuh dibantu arahkan' },
-      { key: 'D', value: 'Sudah punya website lama, ingin dibuat ulang' },
-    ],
-  },
-  {
-    id: 'timeline',
-    question: 'Kapan target website ini ingin mulai online?',
-    helper: 'Untuk membantu menyesuaikan jadwal pengerjaan.',
-    options: [
-      { key: 'A', value: 'Secepatnya (minggu ini)' },
-      { key: 'B', value: 'Dalam 1–2 minggu ke depan' },
-      { key: 'C', value: 'Bulan ini, masih santai' },
-      { key: 'D', value: 'Baru tanya-tanya & cek jadwal dulu' },
-    ],
-  },
-];
+function buildSteps() {
+  const basic = getPackageState('basic');
+  const siapOnline = getPackageState('siapOnline');
+  const max = getPackageState('max');
+  const consult = getPackageState('consult');
+
+  return [
+    {
+      id: 'websiteType',
+      question: 'Website seperti apa yang ingin Anda buat?',
+      helper: 'Pilih yang paling dekat dengan tujuan usaha Anda saat ini.',
+      options: [
+        { key: 'A', value: 'Landing page promosi / iklan (fokus konversi WA)' },
+        { key: 'B', value: 'Company profile usaha / jasa' },
+        { key: 'C', value: 'Katalog produk / daftar menu' },
+        { key: 'D', value: 'Portofolio pribadi / link bio profesional' },
+      ],
+    },
+    {
+      id: 'packageKey',
+      question: 'Paket mana yang paling sesuai saat ini?',
+      helper: 'Semua paket sekali bayar pembuatan, dengan DP 50% di awal.',
+      options: [
+        { key: 'A', id: 'basic', value: basic.formOptionLabel },
+        {
+          key: 'B',
+          id: 'siapOnline',
+          value: siapOnline.formOptionLabel,
+          recommended: true,
+        },
+        { key: 'C', id: 'max', value: max.formOptionLabel },
+        { key: 'D', id: 'consult', value: consult.formOptionLabel },
+      ],
+    },
+    {
+      id: 'materials',
+      question: 'Bagaimana kondisi materi website Anda (logo, foto, teks)?',
+      helper: 'Belum lengkap tetap bisa mulai, nanti saya bantu arahkan.',
+      options: [
+        { key: 'A', value: 'Sudah lengkap semua, tinggal kirim' },
+        { key: 'B', value: 'Baru ada sebagian (misal foto saja / teks seadanya)' },
+        { key: 'C', value: 'Belum ada sama sekali, butuh dibantu arahkan' },
+        { key: 'D', value: 'Sudah punya website lama, ingin dibuat ulang' },
+      ],
+    },
+    {
+      id: 'timeline',
+      question: 'Kapan target website ini ingin mulai online?',
+      helper: 'Untuk membantu menyesuaikan jadwal pengerjaan.',
+      options: [
+        { key: 'A', value: 'Secepatnya (minggu ini)' },
+        { key: 'B', value: 'Dalam 1–2 minggu ke depan' },
+        { key: 'C', value: 'Bulan ini, masih santai' },
+        { key: 'D', value: 'Baru tanya-tanya & cek jadwal dulu' },
+      ],
+    },
+  ];
+}
 
 export function initWhatsAppForm() {
   const container = document.getElementById('wa-form-body');
@@ -80,7 +87,7 @@ export function initWhatsAppForm() {
   };
 
   function getSelectedPackageMeta() {
-    return SITE_CONFIG.packages[state.packageKey] || SITE_CONFIG.packages.consult;
+    return getPackageState(state.packageKey || 'consult');
   }
 
   function buildWhatsAppMessage() {
@@ -111,6 +118,7 @@ export function initWhatsAppForm() {
   }
 
   function render() {
+    const steps = buildSteps();
     const totalSteps = 5;
     const displayStep = Math.min(state.step + 1, totalSteps);
     indicator.textContent = `0${displayStep} / 0${totalSteps}`;
@@ -135,7 +143,7 @@ export function initWhatsAppForm() {
       nextBtn.className =
         'inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm sm:text-base px-6 min-h-[48px] transition-colors cursor-pointer';
 
-      const current = STEPS[state.step];
+      const current = steps[state.step];
       const selectedVal = state[current.id];
 
       container.innerHTML = `
@@ -216,13 +224,13 @@ export function initWhatsAppForm() {
       return;
     }
 
-    // Langkah 5: Nama, Usaha/Bidang, Catatan + Kirim ke WhatsApp
+    // Langkah 5: Nama, Usaha/Bidang, Catatan + Kirim ke WhatsApp (berkilau lembut)
     if (state.step === 4) {
       navBar.classList.remove('hidden');
       backBtn.classList.remove('invisible');
       nextBtn.textContent = 'Kirim ke WhatsApp →';
       nextBtn.className =
-        'inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm sm:text-base px-6 min-h-[48px] transition-colors cursor-pointer';
+        'btn-wa-shimmer inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm sm:text-base px-6 min-h-[48px] transition-colors cursor-pointer';
 
       const nameErr = state.error === 'name';
       const bizErr = state.error === 'business';
@@ -328,7 +336,7 @@ export function initWhatsAppForm() {
             href="${state.lastUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm px-5 min-h-[48px] transition-colors"
+            class="btn-wa-shimmer inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm px-5 min-h-[48px] transition-colors"
           >
             Buka WhatsApp Lagi →
           </a>
@@ -405,8 +413,9 @@ export function initWhatsAppForm() {
   });
 
   nextBtn.addEventListener('click', () => {
+    const steps = buildSteps();
     if (state.step < 4) {
-      const current = STEPS[state.step];
+      const current = steps[state.step];
       if (!state[current.id]) {
         state.error = 'Pilih salah satu opsi dulu ya.';
         render();
@@ -463,7 +472,7 @@ export function initWhatsAppForm() {
       state.error = '';
       if (state.step === 5) state.step = 0;
 
-      const pkg = SITE_CONFIG.packages[pkgKey];
+      const pkg = getPackageState(pkgKey);
       trackEvent(
         'InitiateCheckout',
         { content_name: pkg.label, value: pkg.price, currency: 'IDR' },
